@@ -79,7 +79,11 @@ def _supports_text(outputs: object) -> bool:
 
 
 def _openrouter(entry: dict[str, Any]) -> Model | None:
-    arch = entry.get("architecture") or {}
+    arch = entry.get("architecture")
+    if arch is None:
+        arch = {}
+    elif not isinstance(arch, dict):
+        return None
     inputs = _names(arch.get("input_modalities"))
     if not _supports_text(arch.get("output_modalities")):
         return None
@@ -97,7 +101,11 @@ def _vercel(entry: dict[str, Any]) -> Model | None:
     if entry.get("type", "language") != "language":
         return None
     tags = _names(entry.get("tags"))
-    mods = entry.get("modalities") or {}
+    mods = entry.get("modalities")
+    if mods is None:
+        mods = {}
+    elif not isinstance(mods, dict):
+        return None
     if not _supports_text(mods.get("output")):
         return None
     return Model(

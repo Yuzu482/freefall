@@ -53,6 +53,13 @@ def test_invalid_output_skips_only_that_row(vendor, outputs):
     assert catalog.parse(vendor, {"data": data}) == [catalog.Model("b", "b", False, False)]
 
 
+@pytest.mark.parametrize("vendor,section", [("openrouter", "architecture"), ("vercel", "modalities")])
+@pytest.mark.parametrize("value", ["invalid", ["image"], False, []])
+def test_malformed_vendor_section_skips_only_that_row(vendor, section, value):
+    data = [{"id": "bad", section: value}, row(vendor, ["image"], ["tools"], ["text"])]
+    assert catalog.parse(vendor, {"data": data}) == [catalog.Model("a", "a", True, True)]
+
+
 def test_filtered_catalog_from_network_and_cache(tmp_path):
     cfg = Config(data_dir=str(tmp_path))
     data = [
