@@ -60,7 +60,6 @@ _POLITE = re.compile(r"^(?:please\s+|hey\s+freefall[,\s]+|freefall[,\s]+|can you
 _PLEASE_SUFFIX = re.compile(r"\splease[.!]*$", re.I)
 _SCROLL = re.compile(
     r"^scroll\s+(up|down)(?:\s+(?:by\s+)?(\d{1,3})(?:\s+(times|notches|steps|lines?))?|\s+(a\s+(?:little\s+)?bit|a\s+little|a\s+lot|more))?$",
-    re.I,
 )
 _NUM = {"a": 1, "one": 1, "1": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 _PAGE_SCROLL = re.compile(
