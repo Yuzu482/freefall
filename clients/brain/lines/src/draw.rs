@@ -360,6 +360,14 @@ pub fn parse(
             if body.is_empty() || body.starts_with(['"', '\'', '#']) || body.as_bytes()[0].is_ascii_digit() {
                 return bad(e.into());
             }
+            let first = body
+                .trim_start_matches(|c| is_space(c) || c == ',')
+                .split(|c| is_space(c) || matches!(c, ',' | '"' | '\''))
+                .next()
+                .unwrap_or_default();
+            if number(first).is_some() {
+                return bad(e.into());
+            }
             vec![body.to_string()]
         }
         Err(e) => return bad(e.into()),

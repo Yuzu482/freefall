@@ -72,6 +72,7 @@ def test_curly_apostrophe_answer():
         "answer 'It is here",
         'answer #1 "hi',
         'answer 10 10 "hi',
+        'answer -10 10 "hi',
         'label 10 10 "hi',
         'card 10 10 "hi',
         'text 10 10 "hi',
